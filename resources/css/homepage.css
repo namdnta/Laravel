@@ -1,0 +1,12 @@
+.card {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 20px;
+    box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+body{
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #b62c2c;
+}
