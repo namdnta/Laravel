@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('students', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
-            $table->string('grade');            
+            $table->integer('classroom_id');
             $table->date('tanggal_lahir');
             $table->string('jenis_kelamin');
             $table->string('alamat');
