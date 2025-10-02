@@ -8,7 +8,7 @@ class ProfilController extends Controller
 {
     public function index()
     {
-        return view('Homepage');
+        return view('home');
     }
 
     public function profil()
@@ -29,6 +29,11 @@ class ProfilController extends Controller
             'telepon' => '0811180710'
         ];
         return view('kontak', compact('data'));
+    }
+
+    public function home()  
+    {
+        return view('home');
     }
 }
 
