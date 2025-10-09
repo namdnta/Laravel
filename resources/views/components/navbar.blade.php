@@ -10,9 +10,11 @@
                         <x-nav-link route="home">Home</x-nav-link>
                         <x-nav-link route="profil">Profil</x-nav-link>
                         <x-nav-link route="kontak">Kontak</x-nav-link>
-                        <x-nav-link route="students.index">Students</x-nav-link>
+                        <!-- <x-nav-link route="students.index">Students</x-nav-link>
                         <x-nav-link route="guardians.index">Guardians</x-nav-link>
-                        <x-nav-link route="classrooms.index">Classrooms</x-nav-link>
+                        <x-nav-link route="classrooms.index">Classrooms</x-nav-link> -->
+                        <x-nav-link route="teachers.index">Guru</x-nav-link>
+                        <x-nav-link route="subjects.index">Mata pelajaran</x-nav-link>
                     </div>
                 </div>
             </div>
@@ -84,6 +86,14 @@
             <a href="{{ route('classrooms.index') }}" 
                class="block rounded-md px-3 py-2 text-base font-medium {{ request()->routeIs('classrooms.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900' }}">
                 Classrooms
+            </a>
+            <a href="{{ route('subjects.index') }}" 
+               class="block rounded-md px-3 py-2 text-base font-medium {{ request()->routeIs('subjects.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900' }}">
+                Subject
+            </a>
+            <a href="{{ route('teachers.index') }}" 
+               class="block rounded-md px-3 py-2 text-base font-medium {{ request()->routeIs('teachers.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900' }}">
+                Teacher
             </a>
         </div>
         <div class="border-t border-gray-200 pt-4 pb-3">

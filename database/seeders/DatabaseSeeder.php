@@ -14,7 +14,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        //Student::factory(30)->create();
+        // Seed teachers and subjects first (1:1 relationship)
+        $this->call(TeacherSubjectSeeder::class);
+        
+        // Then seed other data
         Guardian::factory()->count(10)->create();
         Classroom::factory(4)->
         hasStudents(10)
