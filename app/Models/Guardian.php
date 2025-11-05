@@ -10,6 +10,20 @@ class Guardian extends Model
     /** @use HasFactory<\Database\Factories\GuardianFactory> */
     use HasFactory;
 
-    protected $fillable = ['name', 'job', 'phone', 'email'];
+    protected $table = 'guardians';
 
+    protected $fillable = [
+        'name', 
+        'job', 
+        'phone', 
+        'email',
+        'address',
+        'relationship',
+        'emergency_contact'
+    ];
+
+    public function students()
+    {
+        return $this->hasMany(Student::class, 'guardian_id');
+    }
 }

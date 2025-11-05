@@ -26,7 +26,7 @@ class SubjectController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.subjects.create');
     }
 
     /**
@@ -34,7 +34,16 @@ class SubjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'subject_name' => 'required|string|max:255',
+            'subject_code' => 'required|string|unique:subjects,subject_code',
+            'description' => 'nullable|string',
+            'credits' => 'nullable|integer|min:1|max:10'
+        ]);
+
+        Subject::create($validatedData);
+
+        return redirect()->route('subjects.index')->with('success', 'Subject created successfully!');
     }
 
     /**

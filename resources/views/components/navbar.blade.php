@@ -10,9 +10,9 @@
                         <x-nav-link route="home">Home</x-nav-link>
                         <x-nav-link route="profil">Profil</x-nav-link>
                         <x-nav-link route="kontak">Kontak</x-nav-link>
-                        <!-- <x-nav-link route="students.index">Students</x-nav-link>
+                        <x-nav-link route="students.index">Students</x-nav-link>
                         <x-nav-link route="guardians.index">Guardians</x-nav-link>
-                        <x-nav-link route="classrooms.index">Classrooms</x-nav-link> -->
+                        <x-nav-link route="classrooms.index">Classrooms</x-nav-link>
                         <x-nav-link route="teachers.index">Guru</x-nav-link>
                         <x-nav-link route="subjects.index">Mata pelajaran</x-nav-link>
                     </div>

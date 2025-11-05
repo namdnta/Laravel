@@ -11,9 +11,30 @@ class Student extends Model
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
 
-        public function classroom()
+    protected $with = ['classroom'];
+
+    protected $fillable = [
+        'nama',
+        'classroom_id',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'alamat',
+        'email',
+        'guardian_id'
+    ];
+
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
+
+    public function classroom()
     {
         return $this->belongsTo(Classroom::class, 'classroom_id');
+    }
+
+    public function guardian()
+    {
+        return $this->belongsTo(Guardian::class, 'guardian_id');
     }
     
     // Accessor to get grade from classroom name

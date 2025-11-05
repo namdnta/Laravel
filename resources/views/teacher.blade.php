@@ -51,7 +51,7 @@
                                     </td>
                                     <td class="px-8 py-6">
                                         <div class="text-sm font-medium text-gray-900">
-                                            {{ $teacher->nama }}
+                                            {{ $teacher->teacher_name }}
                                         </div>
                                     </td>
                                     <td class="px-8 py-6 text-center">

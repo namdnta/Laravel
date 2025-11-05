@@ -60,8 +60,8 @@
                                         </span>
                                     </td>
                                     <td class="px-8 py-6 text-center">
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium {{ $student->jenis_kelamin === 'Laki-laki' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800' }}">
-                                            {{ $student->jenis_kelamin }}
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium {{ $student->gender === 'male' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800' }}">
+                                            {{ ucfirst($student->gender) }}
                                         </span>
                                     </td>
                                     <td class="px-8 py-6">

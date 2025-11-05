@@ -10,8 +10,21 @@ class Teacher extends Model
     /** @use HasFactory<\Database\Factories\TeacherFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'nama',
+        'subject_id',
+        'email',
+        'phone_number',
+        'alamat'
+    ];
+
+    protected $casts = [
+        'date_of_birth' => 'date',
+        'hire_date' => 'date',
+    ];
+
     public function subject()
     {
-        return $this->hasOne(Subject::class);
+        return $this->belongsTo(Subject::class, 'subject_id');
     }
 }

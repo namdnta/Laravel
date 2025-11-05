@@ -25,7 +25,8 @@ class TeacherController extends Controller
      */
     public function create()
     {
-        //
+        $subjects = \App\Models\Subject::all();
+        return view('admin.teachers.create', compact('subjects'));
     }
 
     /**
@@ -33,7 +34,17 @@ class TeacherController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'nama' => 'required|string|max:255',
+            'subject_id' => 'required|exists:subjects,id',
+            'email' => 'required|email|unique:teachers,email',
+            'phone_number' => 'required|string',
+            'alamat' => 'nullable|string'
+        ]);
+
+        Teacher::create($validatedData);
+
+        return redirect()->route('teachers.index')->with('success', 'Teacher created successfully!');
     }
 
     /**

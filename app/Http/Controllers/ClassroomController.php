@@ -10,12 +10,10 @@ class ClassroomController extends Controller
     public function index()
     {
         $classrooms = Classroom::all();
-        return view(
-            'classrooms.index',
-            [
-                'title' => 'Classrooms',
-                'classrooms' => $classrooms
-            ]);
+        return view('classrooms.index', [
+            'title' => 'Classrooms',
+            'classrooms' => $classrooms
+        ]);
     }
 
     /**
@@ -23,7 +21,7 @@ class ClassroomController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.classrooms.create');
     }
 
     /**
@@ -31,7 +29,17 @@ class ClassroomController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'classroom_name' => 'required|string|max:255',
+            'grade_level' => 'nullable|string',
+            'capacity' => 'nullable|integer|min:1',
+            'location' => 'nullable|string',
+            'description' => 'nullable|string'
+        ]);
+
+        Classroom::create($validatedData);
+
+        return redirect()->route('classrooms.index')->with('success', 'Classroom created successfully!');
     }
 
     /**
