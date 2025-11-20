@@ -7,9 +7,9 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <x-nav-link route="home">Home</x-nav-link>
+                        <!-- <x-nav-link route="home">Home</x-nav-link>
                         <x-nav-link route="profil">Profil</x-nav-link>
-                        <x-nav-link route="kontak">Kontak</x-nav-link>
+                        <x-nav-link route="kontak">Kontak</x-nav-link> -->
                         <x-nav-link route="students.index">Students</x-nav-link>
                         <x-nav-link route="guardians.index">Guardians</x-nav-link>
                         <x-nav-link route="classrooms.index">Classrooms</x-nav-link>

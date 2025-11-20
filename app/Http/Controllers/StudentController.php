@@ -25,11 +25,11 @@ class StudentController extends Controller
      */
     public function dashboardIndex()
     {
-        $students = Student::with(['classroom', 'guardian'])->get();
+        $students = Student::with(['classroom', 'guardian'])->paginate(8);
         $classrooms = \App\Models\Classroom::all();
         $guardians = \App\Models\Guardian::all();
 
-        return view('admin.students.dashboard', [
+        return view('admin.students.index', [
             'title' => 'Students Management',
             'students' => $students,
             'classrooms' => $classrooms,
@@ -62,12 +62,8 @@ class StudentController extends Controller
 
         Student::create($validatedData);
 
-        // Check if request is from dashboard
-        if ($request->has('from_dashboard') || request()->routeIs('dashboard.students.store')) {
-            return redirect()->route('dashboard.students.index')->with('success', 'Student created successfully!');
-        }
-
-        return redirect()->route('students.index')->with('success', 'Student created successfully!');
+        // Always redirect back to dashboard students page with success message
+        return redirect()->route('dashboard.students.index')->with('success', 'Student created successfully!');
     }
 
     /**
@@ -75,7 +71,17 @@ class StudentController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $student = Student::with(['classroom', 'guardian'])->findOrFail($id);
+        
+        // If request is AJAX, return partial view for modal
+        if (request()->ajax()) {
+            return response()->json([
+                'student' => $student,
+                'html' => view('admin.students.show-content', compact('student'))->render()
+            ]);
+        }
+        
+        return view('admin.students.show', compact('student'));
     }
 
     /**
@@ -103,7 +109,7 @@ class StudentController extends Controller
 
         $student->update($validatedData);
 
-        return redirect()->back()->with('success', 'Student updated successfully!');
+        return redirect()->route('dashboard.students.index')->with('success', 'Student updated successfully!');
     }
 
     /**
@@ -112,6 +118,6 @@ class StudentController extends Controller
     public function destroy(Student $student)
     {
         $student->delete();
-        return redirect()->back()->with('success', 'Student deleted successfully!');
+        return redirect()->route('dashboard.students.index')->with('success', 'Student deleted successfully!');
     }
 }

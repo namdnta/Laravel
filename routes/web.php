@@ -9,16 +9,6 @@ use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 // ============================================================================
 // PUBLIC ROUTES - Website & Portfolio
@@ -49,7 +39,6 @@ Route::get('/dashboard', function () {
     return view('admin.dashboard');
 })->name('admin.dashboard');
 
-// Dashboard CRUD routes
 Route::get('/dashboard/students', [StudentController::class, 'dashboardIndex'])->name('dashboard.students.index');
 Route::post('/dashboard/students', [StudentController::class, 'store'])->name('dashboard.students.store');
 Route::put('/dashboard/students/{student}', [StudentController::class, 'update'])->name('dashboard.students.update');
