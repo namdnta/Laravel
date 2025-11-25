@@ -9,16 +9,15 @@ use App\Models\Classroom;
 
 class DatabaseSeeder extends Seeder
 {
-
     public function run(): void
     {
-
-        $this->call(TeacherSubjectSeeder::class);
-        
-        // Then seed other data
-        Guardian::factory()->count(10)->create();
-        Classroom::factory(4)->
-        hasStudents(10)
-        ->create();
+        // First seed basic data
+        $this->call([
+            ClassroomSeeder::class,
+            SubjectSeeder::class,
+            GuardianSeeder::class,
+            TeacherSeeder::class,
+            StudentDummySeeder::class,
+        ]);
     }
 }

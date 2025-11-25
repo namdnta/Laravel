@@ -1,172 +1,146 @@
 <x-admin.layout>
-    <div class="p-4 bg-gray-900 block sm:flex items-center justify-between border-b border-gray-700 lg:mt-1.5">
-        <div class="w-full mb-1">
-            <div class="mb-4">
-                <nav class="flex mb-5" aria-label="Breadcrumb">
-                    <ol class="inline-flex items-center space-x-1 text-sm font-medium md:space-x-2">
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <nav class="flex mb-3" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-1 text-sm">
                         <li class="inline-flex items-center">
-                            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-gray-300 hover:text-blue-400">
-                                <i class="fas fa-home w-5 h-5 mr-2.5"></i>
-                                Home
+                            <a href="{{ route('admin.dashboard') }}" class="text-gray-400 hover:text-blue-400">
+                                <i class="fas fa-home mr-2"></i>Home
                             </a>
                         </li>
                         <li>
                             <div class="flex items-center">
-                                <i class="fas fa-chevron-right text-gray-400 mx-1"></i>
-                                <span class="text-gray-400">Guardians</span>
+                                <i class="fas fa-chevron-right text-gray-500 mx-2"></i>
+                                <span class="text-gray-300">Guardians</span>
                             </div>
                         </li>
                     </ol>
                 </nav>
-                <h1 class="text-xl font-semibold text-white sm:text-2xl">All Guardians</h1>
+                <h1 class="text-3xl font-bold text-white">Guardians Management</h1>
+                <p class="text-gray-400 mt-1">Manage all guardians and parent contacts</p>
             </div>
-            <div class="sm:flex">
-                <div class="items-center hidden mb-3 sm:flex sm:divide-x sm:divide-gray-700 sm:mb-0">
-                    <form class="lg:pr-3" action="#" method="GET">
-                        <label for="guardians-search" class="sr-only">Search</label>
-                        <div class="relative mt-1 lg:w-64 xl:w-96">
-                            <input type="text" name="search" id="guardians-search" class="bg-gray-800 border border-gray-700 text-white sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400" placeholder="Search for guardians">
-                        </div>
-                    </form>
-                </div>
-                <div class="flex items-center ml-auto space-x-2 sm:space-x-3">
-                    <a href="{{ route('guardians.create') }}" class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800 sm:w-auto">
-                        <i class="fas fa-plus w-5 h-5 mr-2 -ml-1"></i>
-                        Add Guardian
-                    </a>
-                    <a href="#" class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-gray-300 border border-gray-600 rounded-lg hover:bg-gray-700 focus:ring-4 focus:ring-gray-800 sm:w-auto">
-                        <i class="fas fa-download w-5 h-5 mr-2 -ml-1"></i>
-                        Export
-                    </a>
-                </div>
+            <div class="flex space-x-3">
+                <a href="{{ route('guardians.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-plus mr-2"></i>Add Guardian
+                </a>
+                <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-download mr-2"></i>Export
+                </button>
             </div>
         </div>
     </div>
-    
-    <div class="flex flex-col">
-        <div class="overflow-x-auto">
-            <div class="inline-block min-w-full align-middle">
-                <div class="overflow-hidden shadow">
-                    <table class="min-w-full divide-y divide-gray-700 table-fixed">
-                        <thead class="bg-gray-800">
-                            <tr>
-                                <th scope="col" class="p-4">
-                                    <div class="flex items-center">
-                                        <input id="checkbox-all" aria-describedby="checkbox-1" type="checkbox" class="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500 focus:ring-2">
-                                        <label for="checkbox-all" class="sr-only">checkbox</label>
-                                    </div>
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Guardian Name
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Relationship
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Phone
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Email
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Students
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Address
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-gray-900 divide-y divide-gray-700">
-                            @forelse($guardians as $guardian)
-                            <tr class="hover:bg-gray-800">
-                                <td class="p-4 w-4">
-                                    <div class="flex items-center">
-                                        <input id="checkbox-{{ $guardian->id }}" aria-describedby="checkbox-1" type="checkbox" class="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500 focus:ring-2">
-                                        <label for="checkbox-{{ $guardian->id }}" class="sr-only">checkbox</label>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-base font-medium text-white whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        <div class="h-10 w-10 flex-shrink-0">
-                                            <div class="h-10 w-10 rounded-full bg-indigo-600 flex items-center justify-center">
-                                                <span class="text-sm font-medium text-white">{{ substr($guardian->guardian_name, 0, 1) }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="ml-4">
-                                            <div class="text-base font-medium text-white">{{ $guardian->guardian_name }}</div>
-                                            <div class="text-sm text-gray-400">{{ $guardian->occupation ?? 'No occupation listed' }}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">
-                                    <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                                        {{ ucfirst($guardian->relationship ?? 'Guardian') }}
-                                    </span>
-                                </td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ $guardian->phone_number ?? 'N/A' }}</td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ $guardian->email ?? 'N/A' }}</td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">
-                                    @if($guardian->students && $guardian->students->count() > 0)
-                                        <span class="text-blue-400">{{ $guardian->students->count() }} student(s)</span>
-                                    @else
-                                        <span class="text-gray-500">No students</span>
-                                    @endif
-                                </td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ Str::limit($guardian->address ?? 'No address', 25) }}</td>
-                                <td class="p-4 space-x-2 whitespace-nowrap">
-                                    <a href="{{ route('guardians.show', $guardian->id) }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
-                                        <i class="fas fa-eye w-4 h-4 mr-2"></i>
-                                        View
-                                    </a>
-                                    <a href="{{ route('guardians.edit', $guardian->id) }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-green-600 rounded-lg hover:bg-green-700 focus:ring-4 focus:ring-green-800">
-                                        <i class="fas fa-edit w-4 h-4 mr-2"></i>
-                                        Edit
-                                    </a>
-                                    <form action="{{ route('guardians.destroy', $guardian->id) }}" method="POST" class="inline-block">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-700 focus:ring-4 focus:ring-red-800" onclick="return confirm('Are you sure you want to delete this guardian?')">
-                                            <i class="fas fa-trash w-4 h-4 mr-2"></i>
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                            @empty
-                            <tr>
-                                <td colspan="8" class="p-4 text-center text-gray-400">
-                                    <div class="flex flex-col items-center justify-center py-8">
-                                        <i class="fas fa-user-friends text-6xl text-gray-600 mb-4"></i>
-                                        <h3 class="text-lg font-medium text-gray-400 mb-2">No guardians found</h3>
-                                        <p class="text-gray-500 mb-4">Get started by adding a new guardian.</p>
-                                        <a href="{{ route('guardians.create') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
-                                            <i class="fas fa-plus w-4 h-4 mr-2"></i>
-                                            Add Guardian
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+
+    <!-- Search Bar -->
+    <div class="mb-6">
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="fas fa-search text-gray-400"></i>
             </div>
+            <input type="text" placeholder="Search guardians..." 
+                   class="bg-gray-800 border border-gray-700 text-white rounded-lg pl-10 pr-4 py-2 w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
         </div>
     </div>
-    
-    @if(isset($guardians) && $guardians->hasPages())
-    <div class="sticky bottom-0 right-0 items-center w-full p-4 bg-gray-900 border-t border-gray-700 sm:flex sm:justify-between">
-        <div class="flex items-center mb-4 sm:mb-0">
-            <span class="text-sm font-normal text-gray-400">
-                Showing {{ $guardians->firstItem() }}-{{ $guardians->lastItem() }} of {{ $guardians->total() }} guardians
-            </span>
-        </div>
-        <div class="flex items-center space-x-3">
+
+    <!-- Guardians Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @forelse($guardians as $guardian)
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-gray-600 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-orange-600 rounded-full p-3">
+                        <i class="fas fa-user-shield text-white text-xl"></i>
+                    </div>
+                    <div class="flex space-x-2">
+                        <a href="{{ route('guardians.show', $guardian->id) }}" 
+                           class="text-blue-400 hover:text-blue-300 p-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('guardians.edit', $guardian->id) }}" 
+                           class="text-green-400 hover:text-green-300 p-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <button onclick="confirmDelete({{ $guardian->id }})" 
+                                class="text-red-400 hover:text-red-300 p-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-semibold text-white mb-2">{{ $guardian->name }}</h3>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm text-gray-300">
+                        <i class="fas fa-phone mr-2 text-green-400"></i>
+                        <span>{{ $guardian->phone ?? 'No phone' }}</span>
+                    </div>
+                    
+                    <div class="flex items-center text-sm text-gray-300">
+                        <i class="fas fa-envelope mr-2 text-blue-400"></i>
+                        <span class="truncate">{{ $guardian->email ?? 'No email' }}</span>
+                    </div>
+                    
+                    <div class="flex items-center text-sm text-gray-300">
+                        <i class="fas fa-users mr-2 text-purple-400"></i>
+                        <span>{{ $guardian->students_count ?? $guardian->students->count() }} students</span>
+                    </div>
+                    
+                    <div class="text-xs text-gray-500 pt-2 border-t border-gray-700">
+                        Added: {{ $guardian->created_at->format('M j, Y') }}
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="col-span-full">
+                <div class="bg-gray-800 rounded-lg p-8 text-center border border-gray-700">
+                    <i class="fas fa-user-shield text-gray-500 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-medium text-gray-300 mb-2">No Guardians Found</h3>
+                    <p class="text-gray-500 mb-4">Start by adding guardian information for students.</p>
+                    <a href="{{ route('guardians.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-flex items-center">
+                        <i class="fas fa-plus mr-2"></i>Add First Guardian
+                    </a>
+                </div>
+            </div>
+        @endforelse
+    </div>
+
+    <!-- Pagination -->
+    @if($guardians->hasPages())
+        <div class="mt-8">
             {{ $guardians->links() }}
         </div>
-    </div>
     @endif
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-exclamation-triangle text-red-500 text-2xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-white">Confirm Delete</h3>
+            </div>
+            <p class="text-gray-300 mb-6">Are you sure you want to delete this guardian? This action cannot be undone.</p>
+            <div class="flex space-x-3">
+                <button onclick="hideDeleteModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
+                    Cancel
+                </button>
+                <form id="deleteForm" method="POST" class="flex-1">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function confirmDelete(guardianId) {
+            document.getElementById('deleteForm').action = `{{ url('guardians') }}/${guardianId}`;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function hideDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
 </x-admin.layout>

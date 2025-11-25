@@ -1,29 +1,53 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
-    <div class="container-fluid">
-        <a class="navbar-brand text-light" href="#">
-            <i class="fas fa-graduation-cap me-2 text-info"></i>
-            Admin Dashboard
-        </a>
+<nav class="bg-gray-800 border-b border-gray-700 px-4 py-3">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center">
+            <div class="flex items-center mr-6">
+                <i class="fas fa-graduation-cap text-blue-400 text-2xl mr-3"></i>
+                <h1 class="text-xl font-bold text-white">Admin Dashboard</h1>
+            </div>
+        </div>
         
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown">
-                        <i class="fas fa-user-circle me-1 text-info"></i>
-                        Admin
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-dark">
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2 text-info"></i>Profile</a></li>
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2 text-info"></i>Settings</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2 text-danger"></i>Logout</a></li>
-                    </ul>
-                </li>
-            </ul>
+        <div class="flex items-center space-x-4">
+            <div class="relative">
+                <button class="flex items-center text-gray-300 hover:text-white focus:outline-none" onclick="toggleDropdown()">
+                    <i class="fas fa-user-circle text-2xl mr-2"></i>
+                    <span class="font-medium">Admin</span>
+                    <i class="fas fa-chevron-down ml-2"></i>
+                </button>
+                <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg border border-gray-700 z-10">
+                    <div class="py-1">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                            <i class="fas fa-user-cog mr-2 text-blue-400"></i>Profile
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                            <i class="fas fa-cog mr-2 text-blue-400"></i>Settings
+                        </a>
+                        <hr class="border-gray-700 my-1">
+                        <a href="{{ route('home') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                            <i class="fas fa-external-link-alt mr-2 text-green-400"></i>Visit Site
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                            <i class="fas fa-sign-out-alt mr-2 text-red-400"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </nav>
+
+<script>
+function toggleDropdown() {
+    const dropdown = document.getElementById('userDropdown');
+    dropdown.classList.toggle('hidden');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('userDropdown');
+    const button = event.target.closest('button');
+    if (!button && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+    }
+});
+</script>

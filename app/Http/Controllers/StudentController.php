@@ -42,7 +42,14 @@ class StudentController extends Controller
      */
     public function create()
     {
-        return view('admin.students.create');
+        $classrooms = \App\Models\Classroom::all();
+        $guardians = \App\Models\Guardian::all();
+        
+        return view('admin.students.create', [
+            'title' => 'Add New Student',
+            'classrooms' => $classrooms,
+            'guardians' => $guardians
+        ]);
     }
 
     /**

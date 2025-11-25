@@ -63,7 +63,7 @@
             
             <?php if (isset($component)) { $__componentOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $attributes; } ?>
-<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('teachers.index')).'','icon' => 'fas fa-chalkboard-teacher','title' => 'Teachers','active' => request()->routeIs('teachers.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('admin.teachers.index')).'','icon' => 'fas fa-chalkboard-teacher','title' => 'Teachers','active' => request()->routeIs('admin.teachers.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.sidelink'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
@@ -84,7 +84,7 @@
             
             <?php if (isset($component)) { $__componentOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $attributes; } ?>
-<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('classrooms.index')).'','icon' => 'fas fa-door-open','title' => 'Classrooms','active' => request()->routeIs('classrooms.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('admin.classrooms.index')).'','icon' => 'fas fa-door-open','title' => 'Classrooms','active' => request()->routeIs('admin.classrooms.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.sidelink'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
@@ -105,7 +105,7 @@
             
             <?php if (isset($component)) { $__componentOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $attributes; } ?>
-<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('subjects.index')).'','icon' => 'fas fa-book-open','title' => 'Subjects','active' => request()->routeIs('subjects.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('admin.subjects.index')).'','icon' => 'fas fa-book-open','title' => 'Subjects','active' => request()->routeIs('admin.subjects.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.sidelink'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
@@ -126,7 +126,7 @@
             
             <?php if (isset($component)) { $__componentOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal164c042fc5a4ac72912ab6310f7ab8f6 = $attributes; } ?>
-<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('guardians.index')).'','icon' => 'fas fa-user-friends','title' => 'Guardians','active' => request()->routeIs('guardians.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\Admin\Sidelink::resolve(['href' => ''.e(route('admin.guardians.index')).'','icon' => 'fas fa-user-friends','title' => 'Guardians','active' => request()->routeIs('admin.guardians.*')] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.sidelink'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>

@@ -12,12 +12,7 @@ class Classroom extends Model
     use HasFactory;
 
     protected $fillable = [
-        'classroom_name',
-        'name',
-        'grade_level',
-        'capacity',
-        'location',
-        'description'
+        'name'
     ];
 
     public function students()

@@ -34,31 +34,31 @@
             />
             
             <x-admin.sidelink 
-                href="{{ route('teachers.index') }}" 
+                href="{{ route('admin.teachers.index') }}" 
                 icon="fas fa-chalkboard-teacher" 
                 title="Teachers" 
-                :active="request()->routeIs('teachers.*')"
+                :active="request()->routeIs('admin.teachers.*')"
             />
             
             <x-admin.sidelink 
-                href="{{ route('classrooms.index') }}" 
+                href="{{ route('admin.classrooms.index') }}" 
                 icon="fas fa-door-open" 
                 title="Classrooms" 
-                :active="request()->routeIs('classrooms.*')"
+                :active="request()->routeIs('admin.classrooms.*')"
             />
             
             <x-admin.sidelink 
-                href="{{ route('subjects.index') }}" 
+                href="{{ route('admin.subjects.index') }}" 
                 icon="fas fa-book-open" 
                 title="Subjects" 
-                :active="request()->routeIs('subjects.*')"
+                :active="request()->routeIs('admin.subjects.*')"
             />
             
             <x-admin.sidelink 
-                href="{{ route('guardians.index') }}" 
+                href="{{ route('admin.guardians.index') }}" 
                 icon="fas fa-user-friends" 
                 title="Guardians" 
-                :active="request()->routeIs('guardians.*')"
+                :active="request()->routeIs('admin.guardians.*')"
             />
             
             <!-- System Section -->

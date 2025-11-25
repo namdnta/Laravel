@@ -1,170 +1,125 @@
 <x-admin.layout>
-    <div class="p-4 bg-gray-900 block sm:flex items-center justify-between border-b border-gray-700 lg:mt-1.5">
-        <div class="w-full mb-1">
-            <div class="mb-4">
-                <nav class="flex mb-5" aria-label="Breadcrumb">
-                    <ol class="inline-flex items-center space-x-1 text-sm font-medium md:space-x-2">
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <nav class="flex mb-3" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-1 text-sm">
                         <li class="inline-flex items-center">
-                            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-gray-300 hover:text-blue-400">
-                                <i class="fas fa-home w-5 h-5 mr-2.5"></i>
-                                Home
+                            <a href="{{ route('admin.dashboard') }}" class="text-gray-400 hover:text-blue-400">
+                                <i class="fas fa-home mr-2"></i>Home
                             </a>
                         </li>
                         <li>
                             <div class="flex items-center">
-                                <i class="fas fa-chevron-right text-gray-400 mx-1"></i>
-                                <span class="text-gray-400">Subjects</span>
+                                <i class="fas fa-chevron-right text-gray-500 mx-2"></i>
+                                <span class="text-gray-300">Subjects</span>
                             </div>
                         </li>
                     </ol>
                 </nav>
-                <h1 class="text-xl font-semibold text-white sm:text-2xl">All Subjects</h1>
+                <h1 class="text-3xl font-bold text-white">Subjects Management</h1>
+                <p class="text-gray-400 mt-1">Manage academic subjects and curriculum</p>
             </div>
-            <div class="sm:flex">
-                <div class="items-center hidden mb-3 sm:flex sm:divide-x sm:divide-gray-700 sm:mb-0">
-                    <form class="lg:pr-3" action="#" method="GET">
-                        <label for="subjects-search" class="sr-only">Search</label>
-                        <div class="relative mt-1 lg:w-64 xl:w-96">
-                            <input type="text" name="search" id="subjects-search" class="bg-gray-800 border border-gray-700 text-white sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400" placeholder="Search for subjects">
+            <div class="flex space-x-3">
+                <a href="{{ route('admin.subjects.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-plus mr-2"></i>Add Subject
+                </a>
+                <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-download mr-2"></i>Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mb-6">
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="fas fa-search text-gray-400"></i>
+            </div>
+            <input type="text" placeholder="Search subjects..." 
+                   class="bg-gray-800 border border-gray-700 text-white rounded-lg pl-10 pr-4 py-2 w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+    </div>
+
+    <!-- Subjects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @forelse($subjects as $subject)
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-gray-600 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-purple-600 rounded-full p-3">
+                        <i class="fas fa-book-open text-white text-xl"></i>
+                    </div>
+                    <div class="flex space-x-2">
+                        <a href="{{ route('admin.subjects.show', $subject->id) }}" 
+                           class="text-blue-400 hover:text-blue-300 p-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('admin.subjects.edit', $subject->id) }}" 
+                           class="text-green-400 hover:text-green-300 p-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-semibold text-white mb-2">{{ $subject->name ?? $subject->nama }}</h3>
+                
+                <div class="space-y-3">
+                    @if($subject->description ?? $subject->deskripsi)
+                        <div class="flex items-start text-sm text-gray-300">
+                            <i class="fas fa-info-circle mr-2 text-blue-400 mt-1"></i>
+                            <span class="line-clamp-2">{{ Str::limit($subject->description ?? $subject->deskripsi, 60) }}</span>
                         </div>
-                    </form>
+                    @endif
+                    
+                    @if($subject->teachers && $subject->teachers->count() > 0)
+                        <div class="space-y-2">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-users mr-2 text-green-400"></i>
+                                <span>{{ $subject->teachers->count() }} teacher(s)</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1">
+                                @foreach($subject->teachers->take(3) as $teacher)
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full">
+                                        {{ $teacher->nama ?? $teacher->name }}
+                                    </span>
+                                @endforeach
+                                @if($subject->teachers->count() > 3)
+                                    <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2 py-1 rounded-full">
+                                        +{{ $subject->teachers->count() - 3 }} more
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    @else
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-info-circle mr-2"></i>No teachers assigned
+                        </div>
+                    @endif
+                    
+                    <div class="text-xs text-gray-500 pt-2 border-t border-gray-700">
+                        Created: {{ $subject->created_at->format('M j, Y') }}
+                    </div>
                 </div>
-                <div class="flex items-center ml-auto space-x-2 sm:space-x-3">
-                    <a href="{{ route('subjects.create') }}" class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800 sm:w-auto">
-                        <i class="fas fa-plus w-5 h-5 mr-2 -ml-1"></i>
-                        Add Subject
-                    </a>
-                    <a href="#" class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-gray-300 border border-gray-600 rounded-lg hover:bg-gray-700 focus:ring-4 focus:ring-gray-800 sm:w-auto">
-                        <i class="fas fa-download w-5 h-5 mr-2 -ml-1"></i>
-                        Export
+            </div>
+        @empty
+            <div class="col-span-full">
+                <div class="bg-gray-800 rounded-lg p-8 text-center border border-gray-700">
+                    <i class="fas fa-book-open text-gray-500 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-medium text-gray-300 mb-2">No Subjects Found</h3>
+                    <p class="text-gray-500 mb-4">Get started by creating your first subject.</p>
+                    <a href="{{ route('admin.subjects.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-flex items-center">
+                        <i class="fas fa-plus mr-2"></i>Add First Subject
                     </a>
                 </div>
             </div>
-        </div>
+        @endforelse
     </div>
-    
-    <div class="flex flex-col">
-        <div class="overflow-x-auto">
-            <div class="inline-block min-w-full align-middle">
-                <div class="overflow-hidden shadow">
-                    <table class="min-w-full divide-y divide-gray-700 table-fixed">
-                        <thead class="bg-gray-800">
-                            <tr>
-                                <th scope="col" class="p-4">
-                                    <div class="flex items-center">
-                                        <input id="checkbox-all" aria-describedby="checkbox-1" type="checkbox" class="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500 focus:ring-2">
-                                        <label for="checkbox-all" class="sr-only">checkbox</label>
-                                    </div>
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Subject Name
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Subject Code
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Credits
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Teachers
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Description
-                                </th>
-                                <th scope="col" class="p-4 text-xs font-medium text-left text-gray-400 uppercase">
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-gray-900 divide-y divide-gray-700">
-                            @forelse($subjects as $subject)
-                            <tr class="hover:bg-gray-800">
-                                <td class="p-4 w-4">
-                                    <div class="flex items-center">
-                                        <input id="checkbox-{{ $subject->id }}" aria-describedby="checkbox-1" type="checkbox" class="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500 focus:ring-2">
-                                        <label for="checkbox-{{ $subject->id }}" class="sr-only">checkbox</label>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-base font-medium text-white whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        <div class="h-10 w-10 flex-shrink-0">
-                                            <div class="h-10 w-10 rounded-full bg-orange-600 flex items-center justify-center">
-                                                <i class="fas fa-book text-white"></i>
-                                            </div>
-                                        </div>
-                                        <div class="ml-4">
-                                            <div class="text-base font-medium text-white">{{ $subject->subject_name }}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ $subject->subject_code ?? 'N/A' }}</td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ $subject->credits ?? 'N/A' }}</td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">
-                                    @if($subject->teachers && $subject->teachers->count() > 0)
-                                        <div class="flex flex-wrap gap-1">
-                                            @foreach($subject->teachers->take(2) as $teacher)
-                                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">{{ $teacher->teacher_name }}</span>
-                                            @endforeach
-                                            @if($subject->teachers->count() > 2)
-                                                <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">+{{ $subject->teachers->count() - 2 }}</span>
-                                            @endif
-                                        </div>
-                                    @else
-                                        <span class="text-gray-500">No teachers assigned</span>
-                                    @endif
-                                </td>
-                                <td class="p-4 text-base font-medium text-gray-300 whitespace-nowrap">{{ Str::limit($subject->description ?? 'No description', 30) }}</td>
-                                <td class="p-4 space-x-2 whitespace-nowrap">
-                                    <a href="{{ route('subjects.show', $subject->id) }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
-                                        <i class="fas fa-eye w-4 h-4 mr-2"></i>
-                                        View
-                                    </a>
-                                    <a href="{{ route('subjects.edit', $subject->id) }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-green-600 rounded-lg hover:bg-green-700 focus:ring-4 focus:ring-green-800">
-                                        <i class="fas fa-edit w-4 h-4 mr-2"></i>
-                                        Edit
-                                    </a>
-                                    <form action="{{ route('subjects.destroy', $subject->id) }}" method="POST" class="inline-block">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-700 focus:ring-4 focus:ring-red-800" onclick="return confirm('Are you sure you want to delete this subject?')">
-                                            <i class="fas fa-trash w-4 h-4 mr-2"></i>
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                            @empty
-                            <tr>
-                                <td colspan="7" class="p-4 text-center text-gray-400">
-                                    <div class="flex flex-col items-center justify-center py-8">
-                                        <i class="fas fa-book text-6xl text-gray-600 mb-4"></i>
-                                        <h3 class="text-lg font-medium text-gray-400 mb-2">No subjects found</h3>
-                                        <p class="text-gray-500 mb-4">Get started by adding a new subject.</p>
-                                        <a href="{{ route('subjects.create') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
-                                            <i class="fas fa-plus w-4 h-4 mr-2"></i>
-                                            Add Subject
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    @if(isset($subjects) && $subjects->hasPages())
-    <div class="sticky bottom-0 right-0 items-center w-full p-4 bg-gray-900 border-t border-gray-700 sm:flex sm:justify-between">
-        <div class="flex items-center mb-4 sm:mb-0">
-            <span class="text-sm font-normal text-gray-400">
-                Showing {{ $subjects->firstItem() }}-{{ $subjects->lastItem() }} of {{ $subjects->total() }} subjects
-            </span>
-        </div>
-        <div class="flex items-center space-x-3">
+
+    <!-- Pagination -->
+    @if($subjects->hasPages())
+        <div class="mt-8">
             {{ $subjects->links() }}
         </div>
-    </div>
     @endif
 </x-admin.layout>

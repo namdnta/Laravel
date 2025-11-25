@@ -22,11 +22,9 @@ class TeacherSubjectSeeder extends Seeder
             'Bu Dewi Lestari'
         ];
         
-        // Clear existing data properly (handle foreign keys)
-        \DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        Subject::truncate();
-        Teacher::truncate();
-        \DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        // Clear existing data properly for SQLite
+        Subject::query()->delete();
+        Teacher::query()->delete();
         
         // Create teachers and subjects with one-to-one relationship
         foreach ($subjects as $index => $subjectName) {

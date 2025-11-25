@@ -18,12 +18,26 @@ class GuardianController extends Controller
     }
 
     /**
+     * Admin dashboard index for guardians
+     */
+    public function dashboardIndex()
+    {
+        $guardians = Guardian::withCount('students')->paginate(10);
+        
+        return view('admin.guardians.index', [
+            'title' => 'Guardians Management',
+            'guardians' => $guardians
+        ]);
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        $students = Student::all();
-        return view('admin.guardians.create', compact('students'));
+        return view('admin.guardians.create', [
+            'title' => 'Add New Guardian'
+        ]);
     }
 
     /**
@@ -32,60 +46,71 @@ class GuardianController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'guardian_name' => 'required|string|max:255',
-            'relationship' => 'required|string|in:father,mother,grandfather,grandmother,uncle,aunt,guardian,other',
-            'phone_number' => 'required|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'date_of_birth' => 'nullable|date',
-            'gender' => 'nullable|in:male,female',
-            'occupation' => 'nullable|string|max:255',
-            'income_level' => 'nullable|in:low,middle,high',
-            'address' => 'required|string',
-            'students' => 'nullable|array',
-            'students.*' => 'exists:students,id',
-            'emergency_contact_name' => 'nullable|string|max:255',
-            'emergency_contact_phone' => 'nullable|string|max:20',
+            'name' => 'required|string|max:255',
+            'job' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:255|unique:guardians,email'
         ]);
 
         $guardian = Guardian::create($validated);
 
-        // Attach selected students
-        if ($request->has('students')) {
-            $guardian->students()->attach($request->students);
-        }
-
-        return redirect()->route('guardians.index')->with('success', 'Guardian created successfully!');
+        return redirect()->route('admin.guardians.index')->with('success', 'Guardian created successfully!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Guardian $guardian)
     {
-        //
+        $guardian->load('students');
+        
+        return view('admin.guardians.show', [
+            'title' => 'Guardian Details',
+            'guardian' => $guardian
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Guardian $guardian)
     {
-        //
+        return view('admin.guardians.edit', [
+            'title' => 'Edit Guardian',
+            'guardian' => $guardian
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Guardian $guardian)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'job' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:255|unique:guardians,email,' . $guardian->id
+        ]);
+
+        $guardian->update($validated);
+
+        return redirect()->route('admin.guardians.index')->with('success', 'Guardian updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Guardian $guardian)
     {
-        //
+        // Check if guardian has students assigned
+        if ($guardian->students()->count() > 0) {
+            return redirect()->route('admin.guardians.index')
+                           ->with('error', 'Cannot delete guardian that has students assigned.');
+        }
+
+        $guardian->delete();
+        
+        return redirect()->route('admin.guardians.index')->with('success', 'Guardian deleted successfully!');
     }
 }

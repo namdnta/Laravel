@@ -13,6 +13,17 @@ class SubjectSeeder extends Seeder
      */
     public function run(): void
     {
-         Subject::factory()->count(5)->create();
+        $subjects = [
+            ['name' => 'MTK'],
+            ['name' => 'Mobile Dev'],
+            ['name' => 'Web Dev'],
+            ['name' => 'IPAS'],
+            ['name' => 'PKN'],
+            ['name' => 'PAI']
+        ];
+
+        foreach ($subjects as $subject) {
+            Subject::create($subject);
+        }
     }
 }
