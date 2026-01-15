@@ -11,13 +11,30 @@ class TeacherController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $teachers = Teacher::with('subject')->get();
+        $query = Teacher::with('subject');
+        
+        // Search functionality
+        if ($request->has('search') && $request->search) {
+            $searchTerm = $request->search;
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('nama', 'LIKE', '%' . $searchTerm . '%')
+                  ->orWhere('email', 'LIKE', '%' . $searchTerm . '%')
+                  ->orWhere('phone_number', 'LIKE', '%' . $searchTerm . '%')
+                  ->orWhere('alamat', 'LIKE', '%' . $searchTerm . '%')
+                  ->orWhereHas('subject', function($subQuery) use ($searchTerm) {
+                      $subQuery->where('name', 'LIKE', '%' . $searchTerm . '%');
+                  });
+            });
+        }
+        
+        $teachers = $query->get();
 
-        return view('teachers.index', [
+        return view('teacher', [
             'title' => 'Teachers',
-            'teachers' => $teachers
+            'teachers' => $teachers,
+            'search' => $request->search
         ]);
     }
 

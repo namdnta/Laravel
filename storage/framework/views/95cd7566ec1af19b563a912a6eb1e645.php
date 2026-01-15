@@ -46,7 +46,7 @@
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <i class="fas fa-search text-gray-400"></i>
             </div>
-            <input type="text" placeholder="Search teachers..." 
+            <input type="text" id="table-search-teachers" placeholder="Search teachers..." 
                    class="bg-gray-800 border border-gray-700 text-white rounded-lg pl-10 pr-4 py-2 w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
         </div>
     </div>
@@ -132,6 +132,32 @@
 
         </div>
     <?php endif; ?>
+
+    <script>
+        // Search functionality
+        document.getElementById('table-search-teachers').addEventListener('keyup', function() {
+            const searchValue = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.grid > div:not(.col-span-full)');
+            
+            cards.forEach(card => {
+                const teacherName = card.querySelector('h3')?.textContent?.toLowerCase() || '';
+                const email = card.querySelector('.fa-envelope')?.parentElement?.textContent?.toLowerCase() || '';
+                const subject = card.querySelector('.fa-book')?.parentElement?.textContent?.toLowerCase() || '';
+                const phone = card.querySelector('.fa-phone')?.parentElement?.textContent?.toLowerCase() || '';
+                const address = card.querySelector('.fa-map-marker-alt')?.parentElement?.textContent?.toLowerCase() || '';
+                
+                if (teacherName.includes(searchValue) || 
+                    email.includes(searchValue) || 
+                    subject.includes(searchValue) ||
+                    phone.includes(searchValue) ||
+                    address.includes(searchValue)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginalf0ba3803d8e60c3bcf4e550b41c25c90)): ?>

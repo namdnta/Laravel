@@ -23,6 +23,7 @@ class Teacher extends Model
         'hire_date' => 'date',
     ];
 
+    // One-to-one relationship: each teacher belongs to only one subject
     public function subject()
     {
         return $this->belongsTo(Subject::class, 'subject_id');

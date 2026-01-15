@@ -8,6 +8,69 @@
 <?php $attributes = $attributes->except(\App\View\Components\Admin\Layout::ignoredParameterNames()); ?>
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
+    <style>
+        /* Modal animations */
+        .modal-enter {
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        .modal-content-enter {
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Custom scrollbar for modals */
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: #6b7280;
+            border-radius: 3px;
+        }
+        
+        .modal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+        
+        /* Pulse animation for delete button */
+        .pulse-red:hover {
+            animation: pulseRed 1s infinite;
+        }
+        
+        @keyframes pulseRed {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+        }
+    </style>
+
     <div class="mb-6">
         <div class="flex items-center justify-between">
             <div>
@@ -170,9 +233,13 @@
                         <label class="block text-sm font-medium text-gray-300 mb-1">Gender</label>
                         <select name="jenis_kelamin" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Select Gender</option>
-                            <option value="laki-laki">Male</option>
-                            <option value="perempuan">Female</option>
+                            <option value="Laki-laki">Male</option>
+                            <option value="Perempuan">Female</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Address</label>
+                        <textarea name="alamat" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2"></textarea>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-300 mb-1">Classroom</label>
@@ -205,7 +272,138 @@
         </div>
     </div>
 
+    <!-- Edit Student Modal -->
+    <div id="editModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-10 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-white mb-4">Edit Student</h3>
+                <form id="editStudentForm" method="POST" class="space-y-4">
+                    <?php echo csrf_field(); ?>
+                    <?php echo method_field('PUT'); ?>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                        <input type="text" name="nama" id="edit_nama" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input type="email" name="email" id="edit_email" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Birth Date</label>
+                        <input type="date" name="tanggal_lahir" id="edit_tanggal_lahir" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Gender</label>
+                        <select name="jenis_kelamin" id="edit_jenis_kelamin" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Gender</option>
+                            <option value="Laki-laki">Male</option>
+                            <option value="Perempuan">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Address</label>
+                        <textarea name="alamat" id="edit_alamat" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Classroom</label>
+                        <select name="classroom_id" id="edit_classroom_id" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Classroom</option>
+                            <?php $__currentLoopData = $classrooms ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $classroom): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <option value="<?php echo e($classroom->id); ?>"><?php echo e($classroom->name ?? $classroom->classroom_name); ?></option>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Guardian</label>
+                        <select name="guardian_id" id="edit_guardian_id" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Guardian</option>
+                            <?php $__currentLoopData = $guardians ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $guardian): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <option value="<?php echo e($guardian->id); ?>"><?php echo e($guardian->name ?? $guardian->guardian_name); ?></option>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </select>
+                    </div>
+                    <div class="flex space-x-3 pt-4">
+                        <button type="button" onclick="closeEditModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                            Update Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div id="viewModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-white">Student Details</h3>
+                    <button onclick="closeViewModal()" class="text-gray-400 hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="viewStudentContent">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 overflow-y-auto h-full w-full z-50 flex items-center justify-center">
+        <div class="relative mx-auto p-8 border w-96 shadow-2xl rounded-lg bg-gray-800 transform transition-all duration-300 scale-95" id="deleteModalContent">
+            <div class="text-center">
+                <!-- Warning Icon -->
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+                </div>
+                
+                <!-- Title -->
+                <h3 class="text-xl font-semibold text-white mb-2">Delete Student</h3>
+                
+                <!-- Description -->
+                <p class="text-gray-300 mb-6">Are you sure you want to delete this student? This action cannot be undone.</p>
+                
+                <!-- Student Info -->
+                <div class="bg-gray-700 rounded-lg p-4 mb-6 border-l-4 border-red-500">
+                    <div class="text-left">
+                        <h4 class="text-white font-medium mb-2" id="deleteStudentName">Student Name</h4>
+                        <div class="space-y-1 text-sm text-gray-300">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope mr-2 text-blue-400 w-4"></i>
+                                <span id="deleteStudentEmail">Email</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-door-open mr-2 text-purple-400 w-4"></i>
+                                <span id="deleteStudentClass">Classroom</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user-shield mr-2 text-orange-400 w-4"></i>
+                                <span id="deleteStudentGuardian">Guardian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeDeleteModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white px-4 py-3 rounded-lg font-medium transition-all transform hover:scale-105">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                    <button type="button" onclick="confirmDelete()" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg font-medium transition-all transform hover:scale-105 pulse-red" id="confirmDeleteBtn">
+                        <i class="fas fa-trash mr-2"></i>Delete Student
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        let currentStudentToDelete = null;
+
         // Modal Functions
         function openCreateModal() {
             document.getElementById('createModal').classList.remove('hidden');
@@ -218,19 +416,199 @@
             document.querySelector('#createModal form').reset();
         }
 
+        function openEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            // Add animation
+            setTimeout(() => {
+                modal.querySelector('#editModalContent')?.classList.remove('scale-95');
+                modal.querySelector('#editModalContent')?.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.querySelector('#editStudentForm').reset();
+        }
+
+        function openViewModal() {
+            document.getElementById('viewModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeViewModal() {
+            document.getElementById('viewModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            // Add smooth animation
+            setTimeout(() => {
+                const content = document.getElementById('deleteModalContent');
+                if (content) {
+                    content.classList.remove('scale-95');
+                    content.classList.add('scale-100');
+                }
+            }, 10);
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            const content = document.getElementById('deleteModalContent');
+            if (content) {
+                content.classList.remove('scale-100');
+                content.classList.add('scale-95');
+            }
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                currentStudentToDelete = null;
+            }, 200);
+        }
+
+        // CRUD Functions
         function viewStudent(id) {
-            alert('View student functionality - to be implemented');
+            fetch(`/dashboard/students/${id}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.student) {
+                    const student = data.student;
+                    const content = `
+                        <div class="space-y-4">
+                            <div class="text-center pb-4 border-b border-gray-700">
+                                <div class="bg-blue-600 rounded-full p-4 inline-block mb-3">
+                                    <i class="fas fa-user-graduate text-white text-2xl"></i>
+                                </div>
+                                <h4 class="text-xl font-semibold text-white">${student.nama || student.name || 'No Name'}</h4>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-envelope mr-3 text-blue-400 w-5"></i>
+                                    <span>${student.email || 'No email'}</span>
+                                </div>
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-calendar mr-3 text-green-400 w-5"></i>
+                                    <span>${student.tanggal_lahir || 'No birth date'}</span>
+                                </div>
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-venus-mars mr-3 text-pink-400 w-5"></i>
+                                    <span>${student.jenis_kelamin || 'Not specified'}</span>
+                                </div>
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-map-marker-alt mr-3 text-red-400 w-5"></i>
+                                    <span>${student.alamat || 'No address'}</span>
+                                </div>
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-door-open mr-3 text-purple-400 w-5"></i>
+                                    <span>${student.classroom?.name || student.classroom?.classroom_name || 'No classroom'}</span>
+                                </div>
+                                <div class="flex items-center text-gray-300">
+                                    <i class="fas fa-user-shield mr-3 text-orange-400 w-5"></i>
+                                    <span>${student.guardian?.name || student.guardian?.guardian_name || 'No guardian'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('viewStudentContent').innerHTML = content;
+                    openViewModal();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to load student details');
+            });
         }
 
         function editStudent(id) {
-            alert('Edit student functionality - to be implemented');
+            console.log('Editing student with ID:', id);
+            // Fetch student data
+            fetch(`/dashboard/students/${id}/edit`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Student data received:', data);
+                if (data.student) {
+                    const student = data.student;
+                    
+                    // Populate the form
+                    document.getElementById('edit_nama').value = student.nama || student.name || '';
+                    document.getElementById('edit_email').value = student.email || '';
+                    document.getElementById('edit_tanggal_lahir').value = student.tanggal_lahir || '';
+                    document.getElementById('edit_jenis_kelamin').value = student.jenis_kelamin || '';
+                    document.getElementById('edit_alamat').value = student.alamat || '';
+                    document.getElementById('edit_classroom_id').value = student.classroom_id || '';
+                    document.getElementById('edit_guardian_id').value = student.guardian_id || '';
+                    
+                    // Set form action
+                    document.getElementById('editStudentForm').action = `/dashboard/students/${student.id}`;
+                    
+                    openEditModal();
+                } else {
+                    console.error('No student data found in response');
+                    alert('No student data found');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to load student data for editing. Check console for details.');
+            });
         }
 
         function deleteStudent(id) {
-            if (confirm('Are you sure you want to delete this student?')) {
+            // Find student data in the current page
+            const studentCards = document.querySelectorAll('.grid > div:not(.col-span-full)');
+            let studentData = null;
+            
+            studentCards.forEach(card => {
+                const deleteBtn = card.querySelector(`button[onclick="deleteStudent(${id})"]`);
+                if (deleteBtn) {
+                    const name = card.querySelector('h3')?.textContent || 'Unknown Student';
+                    const email = card.querySelector('.fa-envelope')?.parentElement?.textContent || 'No email';
+                    const classroom = card.querySelector('.fa-door-open')?.parentElement?.textContent || 'No classroom';
+                    const guardian = card.querySelector('.fa-user-shield')?.parentElement?.textContent || 'No guardian';
+                    
+                    studentData = { id, name, email, classroom, guardian };
+                }
+            });
+            
+            if (studentData) {
+                currentStudentToDelete = studentData;
+                
+                // Populate delete modal
+                document.getElementById('deleteStudentName').textContent = studentData.name;
+                document.getElementById('deleteStudentEmail').textContent = studentData.email;
+                document.getElementById('deleteStudentClass').textContent = studentData.classroom;
+                document.getElementById('deleteStudentGuardian').textContent = studentData.guardian;
+                
+                openDeleteModal();
+            }
+        }
+
+        function confirmDelete() {
+            if (currentStudentToDelete) {
                 const form = document.createElement('form');
                 form.method = 'POST';
-                form.action = `/students/${id}`;
+                form.action = `/dashboard/students/${currentStudentToDelete.id}`;
                 form.innerHTML = `
                     <input type="hidden" name="_token" value="<?php echo e(csrf_token()); ?>">
                     <input type="hidden" name="_method" value="DELETE">
@@ -264,10 +642,19 @@
 
         // Close modals when clicking outside
         document.addEventListener('click', function(event) {
-            const modal = document.getElementById('createModal');
-            if (event.target === modal) {
-                modal.classList.add('hidden');
-                document.body.style.overflow = 'auto';
+            const createModal = document.getElementById('createModal');
+            const editModal = document.getElementById('editModal');
+            const viewModal = document.getElementById('viewModal');
+            const deleteModal = document.getElementById('deleteModal');
+            
+            if (event.target === createModal) {
+                closeCreateModal();
+            } else if (event.target === editModal) {
+                closeEditModal();
+            } else if (event.target === viewModal) {
+                closeViewModal();
+            } else if (event.target === deleteModal) {
+                closeDeleteModal();
             }
         });
     </script>

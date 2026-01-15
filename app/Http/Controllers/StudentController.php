@@ -96,7 +96,25 @@ class StudentController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $student = Student::with(['classroom', 'guardian'])->findOrFail($id);
+        $classrooms = \App\Models\Classroom::all();
+        $guardians = \App\Models\Guardian::all();
+        
+        // If request is AJAX, return JSON for modal
+        if (request()->ajax()) {
+            return response()->json([
+                'student' => $student,
+                'classrooms' => $classrooms,
+                'guardians' => $guardians
+            ]);
+        }
+        
+        return view('admin.students.edit', [
+            'title' => 'Edit Student',
+            'student' => $student,
+            'classrooms' => $classrooms,
+            'guardians' => $guardians
+        ]);
     }
 
     /**

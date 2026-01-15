@@ -14,12 +14,17 @@ class SubjectSeeder extends Seeder
     public function run(): void
     {
         $subjects = [
-            ['name' => 'MTK'],
-            ['name' => 'Mobile Dev'],
-            ['name' => 'Web Dev'],
+            ['name' => 'MTK Dasar'],
+            ['name' => 'MTK Lanjut'],
+            ['name' => 'Mobile Dev Android'],
+            ['name' => 'Mobile Dev Flutter'],
+            ['name' => 'Web Dev Frontend'],
+            ['name' => 'Web Dev Backend'],
+            ['name' => 'Web Dev Fullstack'],
             ['name' => 'IPAS'],
             ['name' => 'PKN'],
-            ['name' => 'PAI']
+            ['name' => 'PAI Putra'],
+            ['name' => 'PAI Putri']
         ];
 
         foreach ($subjects as $subject) {

@@ -13,12 +13,7 @@ class Subject extends Model
         'name'
     ];
 
-    public function teachers()
-    {
-        return $this->hasMany(Teacher::class, 'subject_id');
-    }
-
-    // Get the first teacher for this subject
+    // One-to-one relationship: each subject has only one teacher
     public function teacher()
     {
         return $this->hasOne(Teacher::class, 'subject_id');
